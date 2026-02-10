@@ -4,18 +4,15 @@
   <meta charset="UTF-8">
   <title>高知県自然スポットマップ</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet/dist/leaflet.css"
-  />
-<!-- Leaflet -->
+
+  <!-- Leaflet -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <style>
     body {
       margin: 0;
-      font-family: sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     h1 {
@@ -56,21 +53,6 @@
       width: 100%;
     }
 
-#map { height: 100vh; }
-    .menu {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 1000;
-      background: white;
-      border-radius: 8px;
-      padding: 8px;
-    }
-    .menu button {
-      margin: 2px;
-      padding: 6px 10px;
-    }
-
     img {
       width: 100%;
       max-width: 200px;
@@ -91,27 +73,19 @@
       }
     }
   </style>
-
 </head>
-
 <body>
 
 <h1>高知県自然スポットマップ</h1>
 
-<div class="menu">
-  <button onclick="filterCategory('all')">すべて</button>
-  <button onclick="filterCategory('sea')">海</button>
-  <button onclick="filterCategory('river')">川</button>
-  <button onclick="filterCategory('mountain')">山</button>
-</div>
-
-<div id="map"></div>
 <div id="controls">
   <button onclick="toggleCategory('river')">川</button>
   <button onclick="toggleCategory('sea')">海</button>
   <button onclick="toggleCategory('mountain')">山</button>
   <button onclick="showLocation()">現在地</button>
 </div>
+
+<div id="map"></div>
 
 <script>
   const map = L.map('map').setView([33.5597, 133.5311], 8);
@@ -127,8 +101,8 @@
     mountain: L.layerGroup().addTo(map)
   };
 
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script src="script.js"></script>
+  // スポット情報
+
   // マーカー追加
   spots.forEach(s => {
     L.marker([s.lat, s.lng])
@@ -187,5 +161,6 @@
     dashArray: "6,6"
   }).addTo(map).bindPopup("おすすめ自然観光ルート");
 </script>
+
 </body>
 </html>
